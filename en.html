@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Adonay Rocha: industrial engineering with data and AI in Guadalajara</title>
-<meta name="description" content="Portfolio of Rafael Adonay Rocha, an Industrial Engineering student at UAG: internships at Jabil and GPV, and four projects with SQL, Python and R on public data.">
+<title>Adonay Rocha: industrial engineering and continuous improvement in Guadalajara</title>
+<meta name="description" content="Portfolio of Rafael Adonay Rocha, an Industrial Engineering student at UAG and a Lean Six Sigma Green Belt: continuous improvement at GPV, planning at Jabil and four projects on public data.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Adonay Rocha: industrial engineering with data and AI">
-<meta property="og:description" content="Internships at Jabil and GPV, and four projects with SQL, Python and R on public data.">
+<meta property="og:title" content="Adonay Rocha: industrial engineering and continuous improvement">
+<meta property="og:description" content="Lean Six Sigma Green Belt. Internships at GPV and Jabil, and four projects on public data.">
 <meta property="og:image" content="https://rafaeladonay7-design.github.io/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -27,17 +27,18 @@
 <link rel="stylesheet" href="assets/icons/icon.css">
 <style>
 :root {
-  --p-bg: #ffffff; --p-surface: #f2f2f2; --p-ink: #0a0a0a; --p-muted: #6b6b6b;
-  --p-accent: #d92b21; --p-accent-ink: #ffffff; --p-action: #d92b21; --p-action-ink: #ffffff;
-  --p-inv-bg: #000000; --p-inv-surface: #010101; --p-inv-ink: #ffffff; --p-inv-muted: #868686;
-  --p-inv-accent: #d92b21; --p-inv-accent-ink: #ffffff; --p-inv-action: #d92b21; --p-inv-action-ink: #ffffff;
+  /* graphite and cool grays, with one steel blue kept for what matters: the key bar, the newest step, the mark */
+  --p-bg: #ffffff; --p-surface: #f1f3f5; --p-ink: #111418; --p-muted: #5f6670;
+  --p-accent: #2f5d8a; --p-accent-ink: #ffffff; --p-action: #111418; --p-action-ink: #ffffff;
+  --p-inv-bg: #111418; --p-inv-surface: #161a1f; --p-inv-ink: #f3f5f7; --p-inv-muted: #959ca5;
+  --p-inv-accent: #8fb3d9; --p-inv-accent-ink: #111418; --p-inv-action: #f3f5f7; --p-inv-action-ink: #111418;
   --font-display: "Hanken Grotesk", system-ui, sans-serif;
   --font-text: "Hanken Grotesk", system-ui, sans-serif;
   --display-weight: 400;
   --display-tracking: -0.03em;
   --display-tracking-xl: -0.038em;
   /* the panel behind the one diagram: flat, in the page's own white (kind other: no lit ground) */
-  --ground-bg: #ffffff; --ground-surface: #f2f2f2; --ground-ink: #0a0a0a; --ground-muted: #6b6b6b; --ground-accent: #d92b21;
+  --ground-bg: #ffffff; --ground-surface: #f1f3f5; --ground-ink: #111418; --ground-muted: #5f6670; --ground-accent: #2f5d8a;
 }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -48,6 +49,7 @@
 <!-- page CSS: only what sits inside a visual (the charts drawn from the projects' published results) and the
      tablet and phone screen counts of the sections -->
 <style>
+  .viz { --c-mid: color-mix(in oklab, var(--ink) 55%, transparent); --c-soft: color-mix(in oklab, var(--ink) 24%, transparent); }
   .viz { display: grid; align-content: center; gap: var(--s-4); box-sizing: border-box; width: 100%; height: 100%; padding: var(--s-5); background: var(--surface); color: var(--ink); font-size: var(--t-small); line-height: 1.35; text-align: left; }
   .viz__head { display: grid; gap: var(--s-1); }
   .viz__title { font-weight: 500; }
@@ -56,14 +58,14 @@
   .bars { display: grid; gap: var(--s-2); }
   .bars > li { display: grid; grid-template-columns: minmax(0, var(--bars-label, 9.5em)) minmax(0, 1fr) 3.4em; align-items: center; gap: var(--s-3); }
   .bars__track { height: 12px; border-radius: 2px; background: color-mix(in oklab, var(--ink) 9%, transparent); }
-  .bars__track > i { display: block; height: 100%; width: max(2px, var(--v)); border-radius: 2px; background: var(--ink); }
+  .bars__track > i { display: block; height: 100%; width: max(2px, var(--v)); border-radius: 2px; background: var(--c-soft); }
   .bars > .is-key .bars__track > i { background: var(--accent); }
   .bars__value { text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .cells { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; max-width: 360px; }
   .cells > li { aspect-ratio: 1; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--line-strong); }
   .cells > .is-alta { background: var(--accent); box-shadow: none; }
-  .cells > .is-media { background: var(--ink); box-shadow: none; }
-  .cells > .is-baja { background: var(--muted); box-shadow: none; }
+  .cells > .is-media { background: var(--c-mid); box-shadow: none; }
+  .cells > .is-baja { background: var(--c-soft); box-shadow: none; }
   .key { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); }
   .key > li { display: inline-flex; align-items: center; gap: var(--s-2); }
   .key > li::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--k, transparent); box-shadow: inset 0 0 0 1px var(--kl, transparent); }
@@ -75,19 +77,29 @@
   .steps .ic-svg { width: 20px; height: 20px; }
   #experiencia .frame { padding: 0; }
   #experiencia .viz { padding: var(--s-7); gap: var(--s-6); font-size: var(--t-body); }
-  /* the hero's chart: every rule when the frame is tall enough, fewer otherwise */
+  /* the hero's picture: the 5S program he works on at GPV, five steps numbered like the five S, then the Lean tools */
+  .plan { margin: 0; padding: 0; list-style: none; display: grid; counter-reset: paso; }
+  .plan > li { counter-increment: paso; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); align-items: baseline; gap: var(--s-3); padding: var(--s-2) 0; border-top: 1px solid var(--line-strong); font-weight: 500; }
+  .plan > li:last-child { border-bottom: 1px solid var(--line-strong); }
+  .plan > li::before { content: counter(paso, decimal-leading-zero); font-family: var(--font-display); font-size: 1.5em; line-height: 1; letter-spacing: var(--display-tracking); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .plan__tag { display: inline-block; margin-left: var(--s-2); padding: 1px 8px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: var(--t-label); font-weight: 500; white-space: nowrap; vertical-align: 0.1em; }
+  .chips { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .chips > li { padding: 4px 10px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-strong); font-size: var(--t-label); }
+  #hero-h { hyphens: manual; } /* whole words in the headline, never engi-neering */
   .hero__media { container-type: size; }
-  .hero__media > .viz { --bars-label: 15em; padding: var(--s-6); gap: var(--s-5); }
-  .hero__media .bars { gap: var(--s-3); }
-  .hero__media .bars > li:nth-child(n+5) { display: none; }
+  .hero__media > .viz { padding: var(--s-6); gap: var(--s-5); }
+  .hero__media .chips { display: none; }
   @container (min-height: 560px) {
-    .hero__media .bars > li:nth-child(n+5) { display: grid; }
     .hero__media > .viz { font-size: var(--t-body); gap: var(--s-6); padding: var(--s-7); }
-    .hero__media .bars { gap: var(--s-4); }
-    .hero__media .bars__track { height: 16px; }
+    .hero__media .plan > li { padding: var(--s-3) 0; }
+    .hero__media .chips { display: flex; }
   }
-  @container (max-width: 420px) { .hero__media > .viz { --bars-label: 9.5em; padding: var(--s-4); gap: var(--s-3); } .hero__media .viz__note { display: none; } }
-  @container (max-height: 330px) { .hero__media .bars > li:nth-child(n+4), .hero__media .key { display: none; } }
+  @container (max-width: 420px) { .hero__media > .viz { padding: var(--s-4); gap: var(--s-3); } .hero__media .viz__note { display: none; } }
+  /* a phone: the first step and the newest one (the Lean Practitioner course) */
+  @container (max-width: 420px) { .hero__media .plan > li:nth-child(n+2):not(:last-child) { display: none; } }
+  @container (max-height: 330px) { .hero__media .plan > li:nth-child(n+2):not(:last-child) { display: none; } }
+  /* the two stroke icons (Minitab, AutoCAD) sit in their tiles like the logos */
+  #herramientas .ic-tile > .ic-svg { width: 58%; height: 58%; }
   /* the projects' charts in the shared frame while the section holds */
   [data-moment="pinned-chapters"].is-live .viz { padding: var(--s-7); gap: var(--s-6); font-size: var(--t-body); }
   [data-moment="pinned-chapters"].is-live .bars { gap: var(--s-4); }
@@ -141,7 +153,7 @@
 <body>
 <!-- type: service (site-kind other): a person hired for an internship; the work is shown as charts drawn from the projects' published results
      deal: hero split, nav nav-split, close close-type, footer footer-dark, rhythm dark-band, buttons arrow, mark stack, grounds none
-     palette white-signal-red: the white of an A3 report and the red of a 5S red tag; type hanken
+     palette graphite-steel: graphite ink on white and cool gray, one steel blue for the point; type hanken
      moments: pinned-chapters on #proyectos (the dark band) -->
 
 <header class="nav nav--split">
@@ -169,32 +181,26 @@
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Available 8 am to 3 pm, remote or on site</p>
-        <h1 id="hero-h">Industrial engineering with data and AI</h1>
-        <p class="hero__lead">I am Rafael Adonay Rocha, an Industrial Engineering student at UAG, Guadalajara. At Jabil I automated the backflush and inventory dropped 0.42% every month.</p>
+        <h1 id="hero-h">Industrial engineering and continuous improvement</h1>
+        <p class="hero__lead">I am Rafael Adonay Rocha, an Industrial Engineering student at UAG and a Lean Six Sigma Green Belt. At GPV I work on the 5S program and taught the Lean Practitioner course; at Jabil I automated the backflush and inventory dropped 0.42% every month.</p>
         <div class="btn-row"><a class="btn btn--primary" href="mailto:rafaeladonay.7@gmail.com">Email me<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#proyectos">See projects</a></div>
       </div>
-      <!-- the hero's picture is the work: the result of the R data-quality project, drawn from resultados/reglas.csv -->
+      <!-- the hero's picture is the work: the 5S program he works on at GPV Americas, in the steps he did -->
       <div class="hero__media span-6 start-7">
-        <div class="viz" role="img" aria-label="Chart from the R project: 2,723 records to fix after running 32 quality rules on 550,759 Olist records. The rule that fails most is a review repeated across orders, with 1,603 records, then product without a category with 610 and payment that does not match with 249. Out-of-order dates add up to 189.">
+        <div class="viz">
           <div class="viz__head">
-            <span class="viz__title">Olist data validation in R</span>
-            <span class="viz__figure">2,723 records to fix</span>
-            <span class="viz__note">32 quality rules on 550,759 records. These fail the most.</span>
+            <span class="viz__title">Continuous improvement at GPV Americas</span>
+            <span class="viz__figure">5S, SQDIP and Lean training</span>
+            <span class="viz__note">What I have done at the E-MXG plant.</span>
           </div>
-          <ul class="bars">
-            <li><span>Review repeated across orders</span><span class="bars__track"><i style="--v:100%"></i></span><span class="bars__value">1,603</span></li>
-            <li><span>Product without a category</span><span class="bars__track"><i style="--v:38.1%"></i></span><span class="bars__value">610</span></li>
-            <li><span>Payment not matching price and freight</span><span class="bars__track"><i style="--v:15.5%"></i></span><span class="bars__value">249</span></li>
-            <li class="is-key"><span>Handed to carrier before the purchase</span><span class="bars__track"><i style="--v:10.4%"></i></span><span class="bars__value">166</span></li>
-            <li class="is-key"><span>Delivered before leaving the carrier</span><span class="bars__track"><i style="--v:1.4%"></i></span><span class="bars__value">23</span></li>
-            <li><span>Order without an approval date</span><span class="bars__track"><i style="--v:1.2%"></i></span><span class="bars__value">19</span></li>
-            <li><span>Category without a translation</span><span class="bars__track"><i style="--v:0.8%"></i></span><span class="bars__value">13</span></li>
-            <li><span>Payment of zero or less</span><span class="bars__track"><i style="--v:0.6%"></i></span><span class="bars__value">9</span></li>
-          </ul>
-          <ul class="key">
-            <li style="--k: var(--accent)">Out-of-order dates</li>
-            <li style="--k: var(--ink)">Other rules</li>
-          </ul>
+          <ol class="plan">
+            <li>5S baseline of the pilot area and KPIs by area</li>
+            <li>Cross-audits every 15 days between Factory 1 and Factory 2</li>
+            <li>Lean certification matrix for the staff</li>
+            <li>Standardizing the SQDIP boards (in progress)</li>
+            <li><span>Lean Practitioner course: I organized and taught it <span class="plan__tag">Nov 2026</span></span></li>
+          </ol>
+          <ul class="chips" aria-label="Lean tools I use"><li>A3 reports</li><li>Spaghetti diagrams</li><li>Before and after</li><li>Training on the 8 wastes</li></ul>
         </div>
       </div>
     </div></div>
@@ -205,10 +211,10 @@
       <div class="span-5">
         <div class="section-head">
           <h2 id="experiencia-h">Experience at Jabil and GPV</h2>
-          <p>Two plant internships: production planning and continuous improvement.</p>
+          <p>Two plant internships: continuous improvement and production planning.</p>
         </div>
         <ul class="rows">
-          <li><span class="rows__name">Continuous Improvement Intern, GPV Americas</span><p>5S program: KPIs by area, cross-audits between two factories, Lean training sessions and digital forms.</p><span class="rows__value">2026 to date</span></li>
+          <li><span class="rows__name">Continuous Improvement Intern, GPV Americas</span><p>5S program across two factories, a Lean certification matrix, SQDIP boards and the Lean Practitioner course, which I organized and taught.</p><span class="rows__value">2026 to date</span></li>
           <li><span class="rows__name">Production Planning Intern, Jabil</span><p>I automated the backflush, analyzed the BOM in SAP and tracked shortages, excess stock and RMAs against the MRP.</p><span class="rows__value">Jun-Jul 2026</span></li>
           <li><span class="rows__name">Industrial Engineering, UAG</span><p>7th semester, GPA 9.42 out of 10. English B2.</p><span class="rows__value">2023 to 2027</span></li>
         </ul>
@@ -244,8 +250,8 @@
                 <ul class="cells"><li class="is-alta"></li><li class="is-alta"></li><li class="is-alta"></li><li class="is-media"></li><li class="is-media"></li><li class="is-media"></li><li class="is-media"></li><li class="is-media"></li><li class="is-media"></li><li class="is-media"></li><li class="is-media"></li><li class="is-baja"></li><li class="is-baja"></li><li class="is-baja"></li><li class="is-baja"></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul>
                 <ul class="key">
                   <li style="--k: var(--accent)">3 high</li>
-                  <li style="--k: var(--ink)">8 medium</li>
-                  <li style="--k: var(--muted)">4 low</li>
+                  <li style="--k: var(--c-mid)">8 medium</li>
+                  <li style="--k: var(--c-soft)">4 low</li>
                   <li style="--kl: var(--line-strong)">17 clean</li>
                 </ul>
               </div>
@@ -302,30 +308,30 @@
       <div class="span-5">
         <div class="section-head">
           <h2 id="herramientas-h">Tools and certifications</h2>
-          <p>What I use to plan, measure and automate.</p>
+          <p>What I use to measure, analyze and improve processes.</p>
         </div>
         <ul class="rows">
-          <li><span class="rows__name">Lean Six Sigma Green Belt</span><p>International Lean Six Sigma</p><span class="rows__value">2026</span></li>
+          <li><span class="rows__name">Lean Six Sigma Green Belt</span><p>Value Academy</p><span class="rows__value">2026</span></li>
           <li><span class="rows__name">Data Analytics Essentials</span><p>Cisco Networking Academy</p><span class="rows__value">2026</span></li>
           <li><span class="rows__name">Agile Methodologies</span><p>Bosch and UAG</p><span class="rows__value">2026</span></li>
-          <li><span class="rows__name">Continuous improvement</span><p>5S, Kaizen, VSM, A3 reports, time studies and Minitab.</p></li>
+          <li><span class="rows__name">Continuous improvement</span><p>5S, Kaizen, VSM, A3 reports, spaghetti diagrams, time studies, statistical process control and Minitab.</p></li>
           <li><span class="rows__name">Planning and inventory</span><p>MRP, BOM, backflush and item master in SAP; EOQ and ABC classification.</p></li>
         </ul>
       </div>
       <div class="span-6 start-7">
-        <div class="ic-grid ic-grid--mosaic ic-grid--cols-4" role="img" aria-label="Tools I use: Excel and VBA, SAP, SQL, Python, R, Power BI, Tableau, Jupyter, Google Sheets, OneDrive, Claude, Claude Code, Git, GitHub, HTML and CSS, and JavaScript.">
+        <div class="ic-grid ic-grid--mosaic ic-grid--cols-4" role="img" aria-label="Tools I use: Excel and VBA, Minitab, SAP, Power BI, AutoCAD, SQL, Python, R, Tableau, Google Sheets, Jupyter, OneDrive, Git, GitHub, HTML and CSS, and JavaScript.">
             <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic ic-40" src="assets/icons/xlsx.svg" alt="" loading="lazy" width="40" height="40"></span><div class="ic-cell__name">Excel and VBA</div></div>
+            <div class="ic-cell"><span class="ic-tile ic-tile--40"><svg class="ic ic-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16c.5-2 1.5-7 4-7c2 0 2 3 4 3c2.5 0 4.5-5 5-7"/></svg></span><div class="ic-cell__name">Minitab</div></div>
             <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic ic-40 ic-wide" src="assets/icons/sap.svg" alt="" loading="lazy" width="40" height="20"></span><div class="ic-cell__name">SAP</div></div>
+            <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic ic-40 ic-tall" src="assets/icons/power-bi.svg" alt="" loading="lazy" width="30" height="40"></span><div class="ic-cell__name">Power BI</div></div>
+            <div class="ic-cell"><span class="ic-tile ic-tile--40"><svg class="ic ic-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.99 6.74l1.93 3.44M19.136 12a10 10 0 0 1-14.271 0M21 21l-2.16-3.84M3 21l8.02-14.26"/><circle cx="12" cy="5" r="2"/></svg></span><div class="ic-cell__name">AutoCAD</div></div>
             <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic ic-40 ic-wide" src="assets/icons/sqlite.svg" alt="" loading="lazy" width="40" height="18"></span><div class="ic-cell__name">SQL</div></div>
             <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic ic-40" src="assets/icons/python.svg" alt="" loading="lazy" width="40" height="40"></span><div class="ic-cell__name">Python</div></div>
             <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic ic-40 ic-land" src="assets/icons/r-lang.svg" alt="" loading="lazy" width="40" height="30"></span><div class="ic-cell__name">R</div></div>
-            <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic ic-40 ic-tall" src="assets/icons/power-bi.svg" alt="" loading="lazy" width="30" height="40"></span><div class="ic-cell__name">Power BI</div></div>
             <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic ic-40" src="assets/icons/tableau.svg" alt="" loading="lazy" width="40" height="39"></span><div class="ic-cell__name">Tableau</div></div>
-            <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic ic-40" src="assets/icons/jupyter.svg" alt="" loading="lazy" width="34" height="40"></span><div class="ic-cell__name">Jupyter</div></div>
             <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic ic-40 ic-tall" src="assets/icons/google-sheets.svg" alt="" loading="lazy" width="30" height="40"></span><div class="ic-cell__name">Google Sheets</div></div>
+            <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic ic-40" src="assets/icons/jupyter.svg" alt="" loading="lazy" width="34" height="40"></span><div class="ic-cell__name">Jupyter</div></div>
             <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic ic-40 ic-land" src="assets/icons/onedrive.svg" alt="" loading="lazy" width="40" height="26"></span><div class="ic-cell__name">OneDrive</div></div>
-            <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic ic-40" src="assets/icons/claude.svg" alt="" loading="lazy" width="40" height="40"></span><div class="ic-cell__name">Claude</div></div>
-            <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic ic-40 ic-land" src="assets/icons/claude-code.svg" alt="" loading="lazy" width="40" height="25"></span><div class="ic-cell__name">Claude Code</div></div>
             <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic ic-40" src="assets/icons/git.svg" alt="" loading="lazy" width="40" height="40"></span><div class="ic-cell__name">Git</div></div>
             <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic ic-40 ic-ink" src="assets/icons/github.svg" alt="" loading="lazy" width="40" height="39"></span><div class="ic-cell__name">GitHub</div></div>
             <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic ic-40" src="assets/icons/html.svg" alt="" loading="lazy" width="40" height="40"></span><div class="ic-cell__name">HTML and CSS</div></div>
@@ -340,7 +346,7 @@
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head">
-        <h2 id="close-h">Looking for an internship in operations and data</h2>
+        <h2 id="close-h">Looking for an internship in continuous improvement and operations</h2>
         <p>Available 8 am to 3 pm, remote or on site in Guadalajara.</p>
       </div>
       <a class="btn btn--primary btn--xl" href="mailto:rafaeladonay.7@gmail.com">Email me<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
